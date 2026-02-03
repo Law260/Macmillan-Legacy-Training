@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy Training Hub - Macmillan Cancer Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #00a84e 0%, #008a3f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #00a84e 0%, #00873d 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .main-content {
+            padding: 50px;
+        }
+
+        /* Hub Screen */
+        .hub-screen {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hub-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hub-intro h2 {
+            color: #00a84e;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .hub-intro p {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .module-card {
+            background: white;
+            border: 3px solid #00a84e;
+            border-radius: 16px;
+            padding: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,168,78,0.3);
+            border-color: #008a3f;
+        }
+
+        .module-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-color: #ccc;
+        }
+
+        .module-card.locked:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .module-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .module-title {
+            color: #00a84e;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .module-card.locked .module-title {
+            color: #999;
+        }
+
+        .module-description {
+            color: #666;
+            font-size: 1.05em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .module-duration {
+            color: #00a84e;
+            font-weight: bold;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .coming-soon-badge {
+            background: #ffa500;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .module-features {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .module-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .module-features li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .module-features li::before {
+            content: '✓';
+            color: #00a84e;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Basics Module Styles */
+        .basics-screen,
+        .conversation-screen {
+            display: none;
+        }
+
+        .basics-screen.active,
+        .conversation-screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .back-button {
+            background: white;
+            color: #00a84e;
+            border: 2px solid #00a84e;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button:hover {
+            background: #00a84e;
+            color: white;
+        }
+
+        .section-intro {
+            background: #e8f5e9;
+            border-left: 5px solid #00a84e;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .section-intro h2 {
+            color: #00a84e;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+
+        .section-intro p {
+            font-size: 1.15em;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .interactive-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-card:hover {
+            border-color: #00a84e;
+            box-shadow: 0 4px 12px rgba(0,168,78,0.1);
+        }
+
+        .card-title {
+            color: #00a84e;
+            font-size: 1.6em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #00a84e 0%, #00873d 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .reveal-card {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reveal-card:hover {
+            border-color: #00a84e;
+        }
+
+        .reveal-header {
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .reveal-title {
+            color: #00a84e;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .reveal-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .reveal-card.open .reveal-icon {
+            transform: rotate(180deg);
+        }
+
+        .reveal-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .reveal-card.open .reveal-content {
+            max-height: 2000px;
+        }
+
+        .reveal-inner {
+            padding: 0 25px 25px 25px;
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .quiz-card {
+            background: #fff9e6;
+            border: 3px solid #ffa500;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .quiz-question {
+            color: #e67300;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            background: white;
+            border: 2px solid #ffa500;
+            padding: 18px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+        }
+
+        .quiz-option:hover {
+            background: #fff3e0;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: #e8f5e9;
+            border-color: #00a84e;
+            color: #00a84e;
+            font-weight: bold;
+        }
+
+        .quiz-option.incorrect {
+            background: #ffebee;
+            border-color: #f44336;
+            opacity: 0.5;
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.05em;
+            line-height: 1.7;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-feedback.correct {
+            background: #e8f5e9;
+            border-left: 5px solid #00a84e;
+            color: #2e7d32;
+        }
+
+        .key-info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .key-info-box h3 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .key-info-box ul {
+            margin-left: 25px;
+        }
+
+        .key-info-box li {
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        .impact-story {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .impact-story h3 {
+            color: #7b1fa2;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .impact-story p {
+            color: #4a148c;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        /* Journey Timeline */
+        .journey-timeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0;
+            padding: 0 10px;
+            position: relative;
+        }
+
+        .journey-step {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .journey-step:hover .journey-marker {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,168,78,0.35);
+        }
+
+        .journey-marker {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            border: 4px solid #d0d0d0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #999;
+            margin: 0 auto 12px auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .journey-step.active .journey-marker {
+            background: linear-gradient(135deg, #00a84e 0%, #008a3f 100%);
+            border-color: #00a84e;
+            color: white;
+            transform: scale(1.2);
+            box-shadow: 0 6px 20px rgba(0,168,78,0.4);
+        }
+
+        .journey-title {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 500;
+            max-width: 110px;
+            line-height: 1.3;
+        }
+
+        .journey-step.active .journey-title {
+            color: #00a84e;
+            font-weight: bold;
+        }
+
+        .journey-connector {
+            flex-shrink: 0;
+            width: 30px;
+            position: relative;
+            margin: 0 5px;
+            margin-bottom: 55px;
+        }
+
+        .journey-connector::after {
+            content: '→';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -20px;
+            color: #b0b0b0;
+            font-size: 1.4em;
+        }
+
+        .journey-content {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            min-height: 250px;
+            margin-top: 30px;
+        }
+
+        .journey-detail h4 {
+            color: #00a84e;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .journey-detail p {
+            margin: 12px 0;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .journey-detail p strong {
+            color: #00a84e;
+        }
+
+        .progress-tracker {
+            background: white;
+            border: 2px solid #00a84e;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+            position: sticky;
+            top: 20px;
+        }
+
+        .progress-title {
+            color: #00a84e;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .progress-bar-container {
+            background: #f0f0f0;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #00a84e 0%, #00c853 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Conversation Screen Styles */
+        .conversation-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        .chat-area {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 30px;
+            min-height: 600px;
+            max-height: 700px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            animation: slideIn 0.4s ease;
+            clear: both;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.supporter {
+            text-align: left;
+        }
+
+        .message.you {
+            text-align: right;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 75%;
+            position: relative;
+        }
+
+        .supporter .message-bubble {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .you .message-bubble {
+            background: #00a84e;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-label {
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-bottom: 4px;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .narrator {
+            background: #fff9e6;
+            border-left: 4px solid #ffa500;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .narrator strong {
+            color: #e67300;
+            font-style: normal;
+        }
+
+        .choices-prompt {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px 20px;
+            margin: 25px 0 15px 0;
+            border-radius: 8px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .choices-prompt strong {
+            color: #7b1fa2;
+        }
+
+        .no-wrong-answers {
+            text-align: center;
+            color: #00a84e;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .choice-option {
+            background: white;
+            border: 2px solid #00a84e;
+            padding: 12px 18px;
+            margin: 8px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95em;
+            display: block;
+            width: 100%;
+            text-align: left;
+            opacity: 0;
+            animation: fadeInChoice 0.3s ease forwards;
+        }
+
+        @keyframes fadeInChoice {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .choice-option:nth-child(1) { animation-delay: 0s; }
+        .choice-option:nth-child(2) { animation-delay: 0.1s; }
+        .choice-option:nth-child(3) { animation-delay: 0.2s; }
+        .choice-option:nth-child(4) { animation-delay: 0.3s; }
+
+        .choice-option:hover {
+            background: #f0f9f4;
+            transform: translateX(5px);
+            border-color: #00873d;
+        }
+
+        .choice-option strong {
+            color: #00a84e;
+            font-size: 0.85em;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .sidebar {
+            background: white;
+            border: 2px solid #00a84e;
+            border-radius: 12px;
+            padding: 25px;
+            position: sticky;
+            top: 20px;
+            max-height: 700px;
+        }
+
+        .sidebar h3 {
+            color: #00a84e;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        .checklist-item {
+            padding: 12px;
+            margin: 10px 0;
+            background: #f5f5f5;
+            border-radius: 8px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item.completed {
+            background: #e8f5e9;
+            border-left: 4px solid #00a84e;
+        }
+
+        .checklist-checkbox {
+            font-size: 1.3em;
+            min-width: 25px;
+            margin-top: 2px;
+        }
+
+        .checklist-item.completed .checklist-checkbox {
+            color: #00a84e;
+        }
+
+        .checklist-text {
+            line-height: 1.4;
+        }
+
+        .progress-indicator {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #f0f9f4;
+            border: 6px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #00a84e;
+            transition: all 0.3s ease;
+        }
+
+        .progress-circle.complete {
+            border-color: #00a84e;
+            background: #00a84e;
+            color: white;
+        }
+
+        .completion-screen {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .completion-screen.active {
+            display: block;
+        }
+
+        .completion-screen .trophy {
+            font-size: 6em;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .completion-screen h2 {
+            color: #00a84e;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .completion-screen p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .key-learnings {
+            background: #e8f5e9;
+            border-left: 5px solid #00a84e;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .key-learnings h3 {
+            color: #00a84e;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            text-align: center;
+        }
+
+        .learning-point {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #00a84e;
+        }
+
+        .learning-point h4 {
+            color: #00a84e;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .learning-point p {
+            color: #555;
+            font-size: 1em;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, #00a84e 0%, #00873d 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-size: 1.1em;
+        }
+
+        .final-message strong {
+            font-size: 1.3em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .action-buttons {
+            margin-top: 40px;
+        }
+
+        .btn {
+            background: #00a84e;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: #008a3f;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #00a84e;
+            border: 2px solid #00a84e;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f9f4;
+        }
+
+        .intro-screen {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .intro-screen h2 {
+            color: #00a84e;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .principles-box {
+            background: #e8f5e9;
+            border-left: 5px solid #00a84e;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+
+        .principles-box h3 {
+            color: #00a84e;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .principle {
+            margin: 20px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .principle::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00a84e;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .principle strong {
+            color: #00a84e;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .evidence-note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        .evidence-note strong {
+            color: #1976d2;
+            font-style: normal;
+        }
+
+        .scenario-choice {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .scenario-card {
+            background: white;
+            border: 3px solid #00a84e;
+            padding: 35px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .scenario-card:hover {
+            background: #00a84e;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,168,78,0.3);
+        }
+
+        .scenario-card .icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .scenario-card .title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .scenario-card .desc {
+            font-size: 1em;
+            opacity: 0.85;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 1024px) {
+            .conversation-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                margin-top: 30px;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .message-bubble {
+                max-width: 85%;
+            }
+        }
+
+        /* Feedback toast */
+        .feedback-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(400px);
+            transition: all 0.4s ease;
+        }
+
+        .feedback-toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .feedback-toast strong {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💚 Legacy Training Hub</h1>
+            <p>Your complete guide to gifts in wills at Macmillan</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Hub Screen -->
+            <div class="hub-screen" id="hubScreen">
+                <div class="hub-intro">
+                    <h2>Choose Your Learning Path</h2>
+                    <p>Whether you're new to legacies or looking to deepen your expertise, we have training designed for you. Start with the basics, practice real conversations, or explore advanced insights.</p>
+                </div>
+
+                <div class="module-grid">
+                    <div class="module-card" onclick="showBasics()">
+                        <span class="module-icon">📚</span>
+                        <div class="module-title">The Basics of Gifts in Wills</div>
+                        <div class="module-description">
+                            Essential knowledge every Macmillan colleague should have. Learn about legacy giving, understand the impact, and discover how the Free Will Service works.
+                        </div>
+                        <div class="module-duration">
+                            ⏱️ 15-20 minutes
+                        </div>
+                        <div class="module-features">
+                            <ul>
+                                <li>Interactive stats and stories</li>
+                                <li>Quick knowledge checks</li>
+                                <li>Free Will Service overview</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card" onclick="showConversationIntro()">
+                        <span class="module-icon">💬</span>
+                        <div class="module-title">Talking About Gifts in Wills</div>
+                        <div class="module-description">
+                            Practice realistic legacy conversations in a safe space. Build your confidence with evidence-based guidance and interactive scenarios.
+                        </div>
+                        <div class="module-duration">
+                            ⏱️ 20-25 minutes
+                        </div>
+                        <div class="module-features">
+                            <ul>
+                                <li>Real conversation practice</li>
+                                <li>Multiple scenarios to explore</li>
+                                <li>Instant supportive feedback</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card locked">
+                        <span class="module-icon">🎓</span>
+                        <div class="module-title">Advanced Legacy Insight</div>
+                        <div class="module-description">
+                            Deep dive into legacy trends, donor psychology, complex gift types, and strategic legacy fundraising approaches.
+                        </div>
+                        <span class="coming-soon-badge">Coming Soon</span>
+                        <div class="module-duration" style="color: #999;">
+                            ⏱️ 30 minutes
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Basics Module -->
+            <div class="basics-screen" id="basicsScreen">
+                <button class="back-button" onclick="showHub()">← Back to Hub</button>
+
+                <div class="section-intro">
+                    <h2>The Basics of Gifts in Wills</h2>
+                    <p>Welcome! This section covers everything you need to know about legacy giving at Macmillan. Whether you work directly with supporters or not, understanding the power of gifts in wills helps you appreciate the incredible generosity that funds so much of what we do.</p>
+                </div>
+
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <span>📊</span>
+                        Why Gifts in Wills Matter
+                    </div>
+                    <p style="font-size: 1.1em; color: #555; line-height: 1.8; margin-bottom: 25px;">
+                        Legacy gifts are the lifeblood of Macmillan. They represent an extraordinary act of generosity - people choosing to support cancer patients they'll never meet, creating impact that lasts long after they're gone. Here's the scale of what we're talking about:
+                    </p>
+
+                    <div class="stat-showcase">
+                        <div class="stat-box">
+                            <span class="stat-number">40%+</span>
+                            <span class="stat-label">of Macmillan's work funded by legacies</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">£100m+</span>
+                            <span class="stat-label">Legacy income annually</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">6%</span>
+                            <span class="stat-label">Of people currently include charity in their will</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">40%</span>
+                            <span class="stat-label">Say they'd consider it if asked</span>
+                        </div>
+                    </div>
+
+                    <div class="key-info-box">
+                        <h3>💡 The Opportunity</h3>
+                        <p style="margin-bottom: 15px;">Only 6% of people include a charity in their will, yet 40% say they'd consider it. That gap represents thousands of potential supporters who just need to be informed and inspired. Every conversation matters.</p>
+                        <p><strong>This isn't just about fundraising - it's about giving people the opportunity to create lasting change.</strong></p>
+                    </div>
+                </div>
+
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <span>💚</span>
+                        What Legacy Gifts Actually Fund
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">Macmillan Nurses & Healthcare Professionals</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                Legacy gifts help fund over 3,000 Macmillan nurses and healthcare professionals across the UK. These specialist nurses provide expert care, emotional support, and practical advice when people need it most. They work in hospitals, hospices, and the community, ensuring no one faces cancer alone. Legacy gifts help ensure we can continue to fund specialist nurses across the UK, providing expert care and support for years to come.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">Support Line & Online Community</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                Our Support Line answers hundreds of calls and online enquiries every day from people affected by cancer. It's free, confidential, and staffed by experts who understand what people are going through. Legacy gifts keep this lifeline available 24/7, 365 days a year. Funded significantly by legacy gifts, our Support Line remains free and accessible to everyone who needs it.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">Financial & Benefits Support</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                Cancer can be financially devastating. Our benefits advisers help people access financial support they're entitled to - on average, they secure £7,000+ per person. Legacy gifts fund this service, helping people focus on getting better rather than worrying about money. Legacy gifts help fund our benefits advisers, ensuring people can access the financial support that makes a real difference during treatment.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">Cancer Research & Innovation</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                Legacy gifts fund groundbreaking research into better treatments, earlier diagnosis, and improved quality of life for people living with cancer. This long-term funding allows us to invest in research that might take years to deliver results - but when it does, it changes lives. Legacy gifts provide stable, long-term funding for research that saves and improves lives.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">Information & Resources</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                All our booklets, guides, and online information are free because of legacy gifts. When someone is diagnosed, they need reliable, easy-to-understand information immediately. Legacy income ensures we can keep producing and updating these resources for everyone who needs them. Legacy gifts keep all our information free and accessible, ensuring anyone facing cancer can get the answers they need.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <span>🗺️</span>
+                        A Typical Supporter Journey to Legacy Giving
+                    </div>
+                    <p style="font-size: 1.1em; color: #555; line-height: 1.8; margin-bottom: 25px;">
+                        Legacy givers don't appear overnight. Understanding the typical journey helps us recognize opportunities and build relationships. Click through each stage to see how support evolves over time.
+                    </p>
+
+                    <div class="journey-timeline">
+                        <div class="journey-step" data-step="1" onclick="showJourneyStep(1)">
+                            <div class="journey-marker">1</div>
+                            <div class="journey-title">First Contact</div>
+                        </div>
+                        <div class="journey-connector"></div>
+                        <div class="journey-step" data-step="2" onclick="showJourneyStep(2)">
+                            <div class="journey-marker">2</div>
+                            <div class="journey-title">Regular Giving</div>
+                        </div>
+                        <div class="journey-connector"></div>
+                        <div class="journey-step" data-step="3" onclick="showJourneyStep(3)">
+                            <div class="journey-marker">3</div>
+                            <div class="journey-title">Deepening Connection</div>
+                        </div>
+                        <div class="journey-connector"></div>
+                        <div class="journey-step" data-step="4" onclick="showJourneyStep(4)">
+                            <div class="journey-marker">4</div>
+                            <div class="journey-title">Life Changes</div>
+                        </div>
+                        <div class="journey-connector"></div>
+                        <div class="journey-step" data-step="5" onclick="showJourneyStep(5)">
+                            <div class="journey-marker">5</div>
+                            <div class="journey-title">Increasing Support</div>
+                        </div>
+                        <div class="journey-connector"></div>
+                        <div class="journey-step" data-step="6" onclick="showJourneyStep(6)">
+                            <div class="journey-marker">6</div>
+                            <div class="journey-title">Legacy Decision</div>
+                        </div>
+                        <div class="journey-connector"></div>
+                        <div class="journey-step" data-step="7" onclick="showJourneyStep(7)">
+                            <div class="journey-marker">7</div>
+                            <div class="journey-title">Individual's Passing</div>
+                        </div>
+                        <div class="journey-connector"></div>
+                        <div class="journey-step" data-step="8" onclick="showJourneyStep(8)">
+                            <div class="journey-marker">8</div>
+                            <div class="journey-title">Executor Process</div>
+                        </div>
+                        <div class="journey-connector"></div>
+                        <div class="journey-step" data-step="9" onclick="showJourneyStep(9)">
+                            <div class="journey-marker">9</div>
+                            <div class="journey-title">Legacy Impact</div>
+                        </div>
+                    </div>
+
+                    <div class="journey-content" id="journeyContent">
+                        <div class="journey-detail" id="journey1">
+                            <h4>Stage 1: First Contact</h4>
+                            <p><strong>Age:</strong> 45 | <strong>Trigger:</strong> A family member is diagnosed with cancer</p>
+                            <p>This is where the relationship begins. Perhaps they or a loved one receives Macmillan support. Maybe they attend a fundraising event. They're grateful, but not yet thinking about their own giving.</p>
+                            <p><strong>Our role:</strong> Provide excellent support or experience. Make them feel that Macmillan is trustworthy and impactful.</p>
+                        </div>
+                        <div class="journey-detail" id="journey2" style="display: none;">
+                            <h4>Stage 2: Regular Giving Begins</h4>
+                            <p><strong>Age:</strong> 48 | <strong>Action:</strong> Starts giving £10 monthly</p>
+                            <p>A few years after their initial contact, they decide to support Macmillan financially. It's a modest amount, but it's regular and shows commitment. They want to give back because we were there when they needed us.</p>
+                            <p><strong>Our role:</strong> Thank them warmly. Show them the impact of their gift through updates and stories. Build trust.</p>
+                        </div>
+                        <div class="journey-detail" id="journey3" style="display: none;">
+                            <h4>Stage 3: Deepening Connection</h4>
+                            <p><strong>Age:</strong> 52 | <strong>Engagement:</strong> Volunteers at coffee mornings, reads our updates</p>
+                            <p>They're now actively involved. They volunteer occasionally, attend events, and read everything we send. Macmillan has become part of their life. They tell friends about us. They're emotionally invested in our cause.</p>
+                            <p><strong>Our role:</strong> Value their contribution beyond money. Make them feel part of the Macmillan family. Share impact stories that resonate.</p>
+                        </div>
+                        <div class="journey-detail" id="journey4" style="display: none;">
+                            <h4>Stage 4: Life Changes & Reflection</h4>
+                            <p><strong>Age:</strong> 58 | <strong>Trigger:</strong> Retirement planning, updating will, parents passing away</p>
+                            <p>Significant life events prompt them to think about the future. They're sorting finances, making a will, thinking about what matters. Cancer has touched their life - they've lost people they love. They want their life to have meant something.</p>
+                            <p><strong>Our role:</strong> Be present with information about legacies. Make it easy. Show them how they can create lasting change.</p>
+                        </div>
+                        <div class="journey-detail" id="journey5" style="display: none;">
+                            <h4>Stage 5: Increasing Support</h4>
+                            <p><strong>Age:</strong> 62 | <strong>Action:</strong> Increases gift to £25 monthly, asks about other ways to help</p>
+                            <p>They're in a better financial position now. Children are independent. Mortgage is paid off. They increase their monthly gift and explicitly ask: "What more can I do?" This is the golden moment.</p>
+                            <p><strong>Our role:</strong> Respond to that question with warmth and options, including information about gifts in wills. No pressure - just genuine guidance.</p>
+                        </div>
+                        <div class="journey-detail" id="journey6" style="display: none;">
+                            <h4>Stage 6: The Legacy Decision</h4>
+                            <p><strong>Age:</strong> 65 | <strong>Action:</strong> Leaves 15% of residuary estate to Macmillan</p>
+                            <p>They're updating their will. Family is provided for. They remember how Macmillan helped years ago. They want to help people they'll never meet. They leave a percentage of their estate - not huge wealth, but meaningful. It's their final way of saying "thank you" and "I care."</p>
+                            <p><strong>Our role:</strong> If they notify us, we thank them warmly and honor their decision. If not, we continue to steward the relationship with care and respect.</p>
+                        </div>
+                        <div class="journey-detail" id="journey7" style="display: none;">
+                            <h4>Stage 7: The Individual's Passing</h4>
+                            <p style="padding: 15px; background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 6px; margin-bottom: 15px;">
+                                <strong style="color: #e65100;">Sensitive Note:</strong> This typically occurs many years after the legacy decision - often 10, 20, or even 30+ years later. The supporter has lived a full life, seen their family grow, and experienced the world. Their legacy gift is their final generous act, extending their values and compassion beyond their lifetime.
+                            </p>
+                            <p><strong>What happens:</strong> The individual passes away peacefully, having lived according to their values. Their will includes Macmillan among the beneficiaries, reflecting years of relationship and gratitude for the care they or their loved ones received.</p>
+                            <p><strong>Family context:</strong> Loved ones are grieving and dealing with practical matters. The executor begins the process of administering the estate according to the will's instructions. This is a difficult time for those left behind.</p>
+                            <p><strong>Our approach:</strong> We approach this stage with deep sensitivity, understanding that behind every legacy gift is a person who mattered to many, and a family experiencing loss.</p>
+                        </div>
+                        <div class="journey-detail" id="journey8" style="display: none;">
+                            <h4>Stage 8: Working with Executors</h4>
+                            <p><strong>Timeline:</strong> 6-18 months after passing | <strong>Process:</strong> Probate and estate administration</p>
+                            <p>The executor (often a family member, friend, or solicitor) contacts Macmillan's Legacy Team to notify us of the gift. Many executors are handling this responsibility for the first time and need guidance and support.</p>
+
+                            <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #00a84e;">
+                                <p><strong style="color: #00a84e;">How We Support Lay Executors:</strong></p>
+                                <ul style="margin: 10px 0 0 25px; line-height: 1.8;">
+                                    <li><strong>Patient guidance:</strong> We answer questions clearly and provide step-by-step support</li>
+                                    <li><strong>Simple documentation:</strong> We make clear what information we need and why</li>
+                                    <li><strong>Flexible timelines:</strong> We never pressure families during their time of grief</li>
+                                    <li><strong>Respectful communication:</strong> Every interaction honors both the deceased and their family</li>
+                                    <li><strong>Professional courtesy:</strong> We work smoothly with solicitors and professional executors</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Receiving the gift:</strong> Once the estate is settled and all legal requirements met, the legacy gift is transferred to Macmillan. The amount may be different from originally estimated, depending on the final estate value.</p>
+
+                            <p><strong>Expressing gratitude:</strong> We send a heartfelt acknowledgment to the executor and family:</p>
+                            <ul style="margin: 10px 0 0 25px; line-height: 1.8;">
+                                <li>A personal letter expressing genuine gratitude and condolences</li>
+                                <li>Information about how their loved one's gift will create lasting impact</li>
+                                <li>An invitation to stay connected with Macmillan if they wish</li>
+                                <li>Recognition in our annual legacy honor roll (with family permission)</li>
+                            </ul>
+
+                            <p style="margin-top: 15px; padding: 12px; background: #e3f2fd; border-radius: 6px;">
+                                <strong>Why this matters:</strong> Executors and families remember how we treated them during this difficult time. Kindness, patience, and professionalism leave a lasting impression that can influence their own future support and how they speak about Macmillan to others.
+                            </p>
+                        </div>
+                        <div class="journey-detail" id="journey9" style="display: none;">
+                            <h4>Stage 9: Creating Lasting Impact</h4>
+                            <p><strong>Forever:</strong> The legacy gift continues to make a difference for years to come</p>
+                            <p>The supporter's generous gift now funds vital Macmillan services - nurses providing expert care, support lines answering calls from worried families, research advancing treatment, benefits advisors helping people through financial hardship, and so much more.</p>
+
+                            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 20px; border-radius: 12px; margin: 20px 0;">
+                                <p style="font-size: 1.1em; line-height: 1.8; color: #2e7d32;"><strong>Their values live on:</strong> People they never met benefit from their generosity. Patients receive care they desperately need. Families find support in their darkest moments. Researchers make breakthroughs that save lives.</p>
+                                <p style="margin-top: 15px; font-style: italic; color: #1b5e20;">"From a single moment of kindness Macmillan showed them or their loved one, to decades of impact funding critical services - this is the beautiful ripple effect of a legacy gift."</p>
+                            </div>
+
+                            <p><strong>The circle continues:</strong> Some of the people helped by this legacy gift may themselves become future supporters, volunteers, or even legacy pledgers. One act of generosity creates waves that spread far beyond what anyone could imagine.</p>
+
+                            <p style="margin-top: 20px; padding: 15px; background: white; border: 2px solid #00a84e; border-radius: 8px;">
+                                <strong style="color: #00a84e;">Remember:</strong> Every positive interaction you have with a supporter today could be the beginning of a journey that spans decades and touches countless lives. Legacy giving isn't just about money - it's about relationships, values, gratitude, and the human desire to make the world better, even after we're gone.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="key-info-box" style="margin-top: 25px;">
+                        <h3>💡 What This Complete Journey Teaches Us</h3>
+                        <ul>
+                            <li><strong>The long view:</strong> From first contact to legacy impact can span 30-50 years or more</li>
+                            <li><strong>Every touchpoint counts:</strong> Each positive experience builds the relationship that leads to legacy gifts</li>
+                            <li><strong>Life events create opportunities:</strong> Retirement, will-making, bereavement are key moments to offer information</li>
+                            <li><strong>Asking is okay:</strong> When the relationship is strong and timing is right, mentioning legacies is welcomed</li>
+                            <li><strong>Sensitivity is essential:</strong> How we work with executors and families during bereavement reflects our values</li>
+                            <li><strong>Patience and respect:</strong> The probate process takes time - we never rush grieving families</li>
+                            <li><strong>Gratitude matters:</strong> Thanking executors and families appropriately honors the supporter's generosity</li>
+                            <li><strong>Everyone plays a role:</strong> From frontline care to legacy administration, we all contribute to this journey</li>
+                            <li><strong>Impact endures:</strong> Legacy gifts create change that ripples through time, helping people for decades</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="key-info-box" style="margin-top: 30px;">
+                    <h3>📧 Get in Touch</h3>
+                    <p style="font-size: 1.1em; line-height: 1.8;">
+                        <strong>Legacy Promotions Team:</strong> <a href="mailto:legacypromotions@macmillan.org.uk" style="color: #00a84e; text-decoration: none; font-weight: bold;">legacypromotions@macmillan.org.uk</a>
+                    </p>
+                    <p style="color: #666; margin-top: 10px;">
+                        Whether you have questions about legacy giving, need information packs for supporters, or want guidance on having legacy conversations, the team is here to help.
+                    </p>
+                </div>
+
+                <div class="quiz-card" id="quiz1">
+                    <div class="quiz-question">❓ Quick Check: What percentage of Macmillan's work is funded by gifts in wills?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'quiz1')">About 1 in 10 (10%)</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'quiz1')">About 1 in 4 (25%)</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'quiz1')">About 1 in 3 (33%)</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 'quiz1')">Over 40%</div>
+                    </div>
+                    <div class="quiz-feedback">
+                        <strong>✓ That's right!</strong> Gifts in wills fund over 40% of Macmillan's work. That's a huge proportion - which shows just how vital legacy gifts are to everything we do. Without them, we simply couldn't provide the level of support we do today.
+                    </div>
+                </div>
+
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <span>✍️</span>
+                        Types of Gifts in Wills
+                    </div>
+                    <p style="font-size: 1.05em; color: #555; margin-bottom: 25px;">
+                        There are three main ways people can leave a gift to Macmillan in their will. Each works differently, and supporters choose based on their personal circumstances:
+                    </p>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">1. Pecuniary Gift (Fixed Amount)</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                <strong>What it is:</strong> A specific sum of money, like £1,000, £5,000, or £50,000.<br><br>
+                                <strong>Example:</strong> "I leave £5,000 to Macmillan Cancer Support"<br><br>
+                                <strong>Why people choose it:</strong> Simple and straightforward. They know exactly how much they're giving. Good for people who want to leave specific amounts to multiple charities or beneficiaries.<br><br>
+                                <strong>Consideration:</strong> The value can decrease over time due to inflation.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">2. Residuary Gift (Percentage or All of What's Left)</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                <strong>What it is:</strong> A percentage (or all) of what remains after family and friends have been taken care of and debts paid.<br><br>
+                                <strong>Example:</strong> "I leave 10% of my residuary estate to Macmillan Cancer Support"<br><br>
+                                <strong>Why people choose it:</strong> Family comes first, charity gets what's left over. The percentage stays meaningful regardless of estate value. This is often the most significant type of gift we receive.<br><br>
+                                <strong>Consideration:</strong> The actual amount isn't known until the estate is settled.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">3. Specific Gift (A Particular Item)</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                <strong>What it is:</strong> A specific item like property, shares, or jewelry.<br><br>
+                                <strong>Example:</strong> "I leave my property at [address] to Macmillan Cancer Support"<br><br>
+                                <strong>Why people choose it:</strong> They have a particular asset they want to give that has meaning to them.<br><br>
+                                <strong>Consideration:</strong> Less common. We typically sell the asset and use the proceeds to fund our work.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="key-info-box" style="margin-top: 25px;">
+                        <h3>💡 What You Need to Remember</h3>
+                        <ul>
+                            <li>You don't need to know all the technical details - that's what solicitors are for</li>
+                            <li>The most important thing is that people know these options exist</li>
+                            <li>Residuary gifts are usually the most valuable to Macmillan</li>
+                            <li>There's no "right" type - it's whatever works for the individual</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <span>📝</span>
+                        Macmillan's Free Will Service
+                    </div>
+                    <p style="font-size: 1.1em; color: #555; line-height: 1.8; margin-bottom: 25px;">
+                        One of the most powerful tools we have to make legacy giving accessible is our Free Will Service. This is something all Macmillan colleagues should know about, because it removes one of the biggest barriers to making a will: the cost.
+                    </p>
+
+                    <div class="key-info-box">
+                        <h3>How the Free Will Service Works</h3>
+                        <ul>
+                            <li><strong>Partnered solicitors:</strong> We work with solicitors across the UK who offer free simple wills</li>
+                            <li><strong>Who it's for:</strong> Anyone over 18 can use the service, not just our supporters</li>
+                            <li><strong>Completely free:</strong> No obligation to leave anything to Macmillan</li>
+                            <li><strong>Professional service:</strong> Full legal will writing with qualified solicitors</li>
+                            <li><strong>Regular campaigns:</strong> We run Free Wills Months several times a year</li>
+                        </ul>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">Why We Offer This Service</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                <strong>Breaking down barriers:</strong> Many people don't have a will simply because they think it's expensive or complicated. By removing the cost barrier, we make it easier for everyone to get their affairs in order.<br><br>
+                                <strong>No pressure approach:</strong> People who use the service have no obligation to include Macmillan. But many do, because we've helped them take a step they'd been putting off. About 1 in 3 people who use the service choose to remember Macmillan.<br><br>
+                                <strong>Community benefit:</strong> Even if someone doesn't leave us a gift, they've sorted their will - which protects their family and makes sure their wishes are followed. That's a good thing to enable.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">What Makes a "Simple" Will?</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                The Free Will Service covers simple wills, which typically include:<br><br>
+                                <ul style="margin-left: 20px; margin-top: 10px;">
+                                    <li>Leaving your estate to family, friends, or charities</li>
+                                    <li>Appointing executors (people who carry out your wishes)</li>
+                                    <li>Appointing guardians for children under 18</li>
+                                    <li>Specifying funeral wishes</li>
+                                </ul>
+                                <br>
+                                <strong>What's NOT covered:</strong> Complex estates (like business ownership, overseas property, or complicated trusts) usually need specialist advice and may incur costs. The solicitors will advise if this applies.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="impact-story" style="margin-top: 25px;">
+                        <h3>💬 Why This Matters</h3>
+                        <p>
+                            Supporters consistently tell us that the Free Will Service was the catalyst they needed. Many had been putting it off for years. The free service removes the barrier, and once they're making their will anyway, they often choose to include Macmillan. It's about making it easy for people to do something they know they should do - and giving them the opportunity to leave a lasting gift while they're at it.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="quiz-card" id="quiz2">
+                    <div class="quiz-question">❓ Quick Check: If someone uses Macmillan's Free Will Service, are they obligated to leave us a gift?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'quiz2')">Yes, they must include Macmillan</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'quiz2')">Yes, but only a small amount</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 'quiz2')">No, there's absolutely no obligation</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 'quiz2')">Only if their will is over a certain value</div>
+                    </div>
+                    <div class="quiz-feedback">
+                        <strong>✓ Correct!</strong> There is absolutely no obligation to include Macmillan when using the Free Will Service. It's a genuine community service that helps people get their affairs in order. Many people do choose to remember us (about 1 in 3), but it's entirely their choice. This no-pressure approach is what makes the service so effective.
+                    </div>
+                </div>
+
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <span>🌟</span>
+                        The Future of Legacies
+                    </div>
+                    <p style="font-size: 1.1em; color: #555; line-height: 1.8; margin-bottom: 25px;">
+                        The legacy landscape is changing, and it presents both challenges and incredible opportunities for Macmillan.
+                    </p>
+
+                    <div class="key-info-box">
+                        <h3>📈 The Growth Opportunity</h3>
+                        <ul>
+                            <li>The UK is experiencing the largest intergenerational wealth transfer in history - baby boomers are now reaching the age where legacy giving happens</li>
+                            <li>Cancer affects 1 in 2 people - nearly everyone has a personal connection to our cause</li>
+                            <li>Awareness of charity legacies is growing, particularly among women who make up 60% of legacy givers</li>
+                            <li>People are increasingly thinking about their values and what they want to leave behind - purpose-driven giving is rising</li>
+                        </ul>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">What We Know About Legacy Givers</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                Research shows that people who leave gifts in their wills to charities:<br><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Are often regular donors:</strong> They've supported the charity during their lifetime</li>
+                                    <li><strong>Have a personal connection:</strong> The charity helped them or someone they love</li>
+                                    <li><strong>Care about future impact:</strong> They want to help people they'll never meet</li>
+                                    <li><strong>Value the cause:</strong> It aligns with what matters most to them</li>
+                                    <li><strong>Make the decision early:</strong> Many decide years before actually writing their will</li>
+                                </ul>
+                                <br>
+                                <strong>What this means:</strong> Every positive interaction with Macmillan - whether it's receiving care, volunteering, fundraising, or donating - plants a seed that might grow into a legacy gift years later. Everyone at Macmillan plays a role in building these relationships.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">Why People Don't Leave Legacy Gifts (And How We Address This)</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                <strong>Barrier 1: "I don't have enough to make a difference"</strong><br>
+                                Reality: Every gift matters. We've had gifts of £100 that funded support line calls and gifts of £1 million that funded research. There's no minimum.<br><br>
+                                <strong>Barrier 2: "My family needs it all"</strong><br>
+                                Reality: Most legacy givers put family first. They leave gifts to charity from what's left over. Both are possible.<br><br>
+                                <strong>Barrier 3: "I don't know how to do it"</strong><br>
+                                Reality: Our Free Will Service and clear information make it straightforward. Their solicitor handles the details.<br><br>
+                                <strong>Barrier 4: "No one's ever mentioned it to me"</strong><br>
+                                Reality: This is the biggest one. Many people would consider it if asked. Simply raising awareness makes a huge difference.<br><br>
+                                <strong>Our role:</strong> Break down these barriers through education, inspiration, and making it easy.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <span>🎯</span>
+                        Your Role in the Legacy Journey
+                    </div>
+                    <p style="font-size: 1.1em; color: #555; line-height: 1.8; margin-bottom: 25px;">
+                        You don't need to be a legacy specialist to play a part in legacy giving. Here's how different roles at Macmillan contribute:
+                    </p>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">If You Work Directly with Supporters</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                <ul style="margin-left: 20px; line-height: 1.8;">
+                                    <li>Be comfortable mentioning legacy giving when the moment is right</li>
+                                    <li>Know where to signpost people for more information</li>
+                                    <li>Understand the Free Will Service so you can share it</li>
+                                    <li>Listen for cues that someone might be interested ("I've been supporting for years", "Macmillan helped my mum")</li>
+                                    <li>Never pressure - always present it as an option, not an expectation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">If You Work in Services or Healthcare</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                <ul style="margin-left: 20px; line-height: 1.8;">
+                                    <li>Your work is what inspires legacy giving - the care you provide creates the gratitude that leads to gifts</li>
+                                    <li>You don't need to mention legacies yourself unless someone asks</li>
+                                    <li>If someone expresses gratitude and asks how they can give back, you can mention our fundraising team can share options</li>
+                                    <li>Be aware that legacy gifts fund your role - understanding that connection helps explain our impact</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card" onclick="toggleReveal(this)">
+                        <div class="reveal-header">
+                            <div class="reveal-title">If You Work in Operations, Finance, or Internal Roles</div>
+                            <div class="reveal-icon">▼</div>
+                        </div>
+                        <div class="reveal-content">
+                            <div class="reveal-inner">
+                                <ul style="margin-left: 20px; line-height: 1.8;">
+                                    <li>Understanding where funding comes from helps you see the bigger picture of your work</li>
+                                    <li>You enable the work that inspires people to leave legacy gifts</li>
+                                    <li>If friends or family mention Macmillan, you can share about legacies and the Free Will Service</li>
+                                    <li>Being an ambassador for Macmillan in your personal life creates awareness</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="final-message" style="margin-top: 30px;">
+                        <strong>The Bottom Line</strong>
+                        Legacy gifts are an extraordinary act of generosity that funds over 40% of our work. They're not just about money - they represent people's values, their gratitude, and their hope for a future where cancer doesn't have to mean crisis. Every interaction with Macmillan contributes to building the relationships that lead to legacy gifts. You're part of that story.
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn" onclick="showHub()">Back to Training Hub</button>
+                    <button class="btn btn-secondary" onclick="showConversationIntro()">Next: Practice Conversations →</button>
+                </div>
+            </div>
+
+            <!-- Conversation Practice Intro -->
+            <div class="intro-screen hidden" id="conversationIntro">
+                <button class="back-button" onclick="showHub()">← Back to Hub</button>
+
+                <h2>Welcome to Your Safe Practice Space</h2>
+
+                <p class="intro-text">
+                    Legacy conversations don't need to be scary or awkward. In fact, when done well, they're some of the most meaningful conversations you'll have with supporters. This practice tool will help you feel comfortable and natural when these moments arise.
+                </p>
+
+                <div class="evidence-note">
+                    <strong>💡 Based on What Works</strong><br>
+                    Everything in this practice tool is based on research with supporters and analysis of successful legacy conversations. We know what supporters respond well to: warmth, honesty, no pressure, and genuine respect for their decision-making. These principles are at the heart of every good legacy conversation.
+                </div>
+
+                <div class="principles-box">
+                    <h3>The Five Principles of Great Legacy Conversations</h3>
+
+                    <div class="principle">
+                        <strong>1. Make it Personal</strong>
+                        Connect the conversation to their story, their values, and their relationship with Macmillan. This isn't about "getting a gift" - it's about their journey.
+                    </div>
+
+                    <div class="principle">
+                        <strong>2. Listen More Than You Talk</strong>
+                        The best legacy conversations are ones where the supporter feels heard. Respond to what they're saying, not to a script in your head.
+                    </div>
+
+                    <div class="principle">
+                        <strong>3. Remove All Pressure</strong>
+                        Supporters can sense pressure. The magic words are "no obligation," "take your time," and "it's entirely your choice." Mean them.
+                    </div>
+
+                    <div class="principle">
+                        <strong>4. Show the Impact</strong>
+                        Help them understand how legacy gifts change lives. Make it real and tangible, not abstract. They want to know their gift will matter.
+                    </div>
+
+                    <div class="principle">
+                        <strong>5. Make Next Steps Easy</strong>
+                        Don't leave them wondering "what now?" Clear, simple next steps remove barriers and show you're organized and professional.
+                    </div>
+                </div>
+
+                <p class="intro-text" style="margin-top: 30px;">
+                    <strong>How this works:</strong> You'll navigate a real conversation, making choices about what to say at key moments. There are no wrong answers - just different approaches. Pick what feels right for you and your style. As you go, watch the checklist on the side to see how you're incorporating the key principles.
+                </p>
+
+                <p class="intro-text" style="text-align: center; color: #00a84e; font-size: 1.2em; margin-top: 30px;">
+                    <strong>Ready? Choose your scenario:</strong>
+                </p>
+
+                <div class="scenario-choice">
+                    <div class="scenario-card" onclick="selectScenario('phone')">
+                        <span class="icon">📞</span>
+                        <div class="title">Phone Call</div>
+                        <div class="desc">Long-time supporter wants to increase their giving</div>
+                    </div>
+                    <div class="scenario-card" onclick="selectScenario('event')">
+                        <span class="icon">🎪</span>
+                        <div class="title">At an Event</div>
+                        <div class="desc">Chatting with an engaged volunteer at a coffee morning</div>
+                    </div>
+                    <div class="scenario-card" onclick="selectScenario('inquiry')">
+                        <span class="icon">💌</span>
+                        <div class="title">Direct Inquiry</div>
+                        <div class="desc">Someone calls asking about leaving a gift in their will</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Screen -->
+            <div class="conversation-screen" id="conversationScreen">
+                <button class="back-button" onclick="showConversationIntro()">← Back</button>
+                <div class="conversation-layout">
+                    <div class="chat-area" id="chatArea">
+                        <!-- Messages will appear here -->
+                    </div>
+
+                    <div class="sidebar">
+                        <h3>Key Elements</h3>
+                        <div id="checklist">
+                            <div class="checklist-item" data-item="personal">
+                                <div class="checklist-checkbox">☐</div>
+                                <div class="checklist-text">Made it personal to their story</div>
+                            </div>
+                            <div class="checklist-item" data-item="impact">
+                                <div class="checklist-checkbox">☐</div>
+                                <div class="checklist-text">Showed the importance of legacies</div>
+                            </div>
+                            <div class="checklist-item" data-item="nopressure">
+                                <div class="checklist-checkbox">☐</div>
+                                <div class="checklist-text">Removed pressure / emphasized choice</div>
+                            </div>
+                            <div class="checklist-item" data-item="concerns">
+                                <div class="checklist-checkbox">☐</div>
+                                <div class="checklist-text">Addressed their concerns</div>
+                            </div>
+                            <div class="checklist-item" data-item="nextsteps">
+                                <div class="checklist-checkbox">☐</div>
+                                <div class="checklist-text">Provided clear next steps</div>
+                            </div>
+                        </div>
+
+                        <div class="progress-indicator">
+                            <div class="progress-circle" id="progressCircle">0/5</div>
+                            <div style="font-size: 0.85em; color: #666;">Elements Covered</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Screen -->
+            <div class="completion-screen" id="completionScreen">
+                <!-- Completion content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Toast -->
+    <div class="feedback-toast" id="feedbackToast">
+        <strong>Nice choice!</strong>
+        <span id="feedbackText"></span>
+    </div>
+
+    <script>
+        // Navigation functions - defined FIRST to ensure onclick handlers work
+        function showHub() {
+            document.getElementById('hubScreen').style.display = 'block';
+            document.getElementById('basicsScreen').classList.remove('active');
+            document.getElementById('conversationIntro').classList.add('hidden');
+            document.getElementById('conversationScreen').classList.remove('active');
+            document.getElementById('completionScreen').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showBasics() {
+            document.getElementById('hubScreen').style.display = 'none';
+            document.getElementById('basicsScreen').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showConversationIntro() {
+            document.getElementById('hubScreen').style.display = 'none';
+            document.getElementById('basicsScreen').classList.remove('active');
+            document.getElementById('conversationIntro').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Basics Module Functions
+        function toggleReveal(element) {
+            element.classList.toggle('open');
+        }
+
+        function checkAnswer(element, isCorrect, quizId) {
+            const quiz = document.getElementById(quizId);
+            const options = quiz.querySelectorAll('.quiz-option');
+            const feedback = quiz.querySelector('.quiz-feedback');
+
+            // Disable all options
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                if (opt !== element) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            // Mark selected
+            if (isCorrect) {
+                element.classList.add('correct');
+                feedback.classList.add('correct');
+            }
+
+            // Show feedback
+            feedback.classList.add('show');
+        }
+
+        // Journey Timeline Function
+        function showJourneyStep(step) {
+            // Update step markers
+            document.querySelectorAll('.journey-step').forEach(s => {
+                s.classList.remove('active');
+            });
+            document.querySelector(`[data-step="${step}"]`).classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.journey-detail').forEach(detail => {
+                detail.style.display = 'none';
+            });
+            document.getElementById(`journey${step}`).style.display = 'block';
+        }
+
+        // Auto-show first step on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            if (document.querySelector('.journey-timeline')) {
+                showJourneyStep(1);
+            }
+        });
+    </script>
+
+    <!-- Conversation data embedded directly -->
+    <script>
+        // Conversation Practice Variables
+        let currentScenario = null;
+        let currentStep = 0;
+        let completedItems = new Set();
+
+        // Conversation scenarios data
+        const scenarios = {
+            phone: {
+                title: "Phone Call with Long-time Supporter",
+                steps: [
+                    {
+                        messages: [
+                            { type: 'narrator', text: '<strong>Context:</strong> A long-time supporter has been donating monthly for 5 years and is calling to increase their gift because Macmillan helped their family member during treatment.' },
+                            { type: 'supporter', name: 'Supporter', text: "I've been thinking - I'd like to increase my monthly donation from £10 to £20. Macmillan was such a support when my sister was going through her cancer treatment." },
+                            { type: 'you', text: "That's so kind of you, thank you. I'm really glad we could be there for your sister. Your support over these five years has meant so much." }
+                        ],
+                        prompt: "This is a perfect moment to gently mention legacies. How would you bring it up?",
+                        choices: [
+                            {
+                                label: "The Grateful Approach",
+                                text: "You've been such a loyal supporter. Have you ever thought about the different ways people support Macmillan for the long term? Some supporters like you choose to remember us in their will alongside their regular giving.",
+                                items: ['personal', 'nopressure'],
+                                feedback: "You've acknowledged their loyalty and connected it naturally to long-term support."
+                            },
+                            {
+                                label: "The Future Focus",
+                                text: "Supporters like you help us plan for the future. While we're talking about your support, I should mention we have information about gifts in wills too - would you ever be interested in hearing about that?",
+                                items: ['nopressure', 'impact'],
+                                feedback: "You've asked permission, which removes any pressure."
+                            },
+                            {
+                                label: "The Simple Mention",
+                                text: "Thank you so much. You know, we also have a free information pack about remembering Macmillan in your will - no obligation at all. Would you like me to send that to you?",
+                                items: ['nopressure', 'nextsteps'],
+                                feedback: "Direct and clear, with an easy yes/no option."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Supporter', text: "Oh, I hadn't really thought about that before. I suppose I should sort out my will at some point... What would that involve?" }
+                        ],
+                        prompt: "They're interested but uncertain. How do you respond?",
+                        choices: [
+                            {
+                                label: "Reassure & Inform",
+                                text: "There's no rush at all. Basically, when you make or update your will with a solicitor, you can include a gift to charity if you'd like. Our information pack explains everything simply, including the exact wording your solicitor would need.",
+                                items: ['nopressure', 'nextsteps'],
+                                feedback: "You've taken the pressure off and made it sound manageable."
+                            },
+                            {
+                                label: "Normalize It",
+                                text: "Lots of people haven't gotten around to making a will yet - you're not alone! The main thing is you look after your family first, and if there's anything left over you'd like to give to Macmillan, that would be wonderful.",
+                                items: ['nopressure', 'concerns'],
+                                feedback: "You've normalized their situation and emphasized family first."
+                            },
+                            {
+                                label: "Keep It Light",
+                                text: "Completely understandable - it's one of those things we all put off! It's really straightforward though. People often leave a percentage of what's left after family is taken care of. Any amount, no minimum.",
+                                items: ['nopressure', 'concerns'],
+                                feedback: "You've kept it conversational and non-intimidating."
+                            },
+                            {
+                                label: "Mention Free Will Service",
+                                text: "One thing that helps people get started is our Free Will Service - it's a way to make a will for free with a local solicitor. And while you're doing that, you can include a gift to Macmillan if you'd like. Would that be useful?",
+                                items: ['nopressure', 'nextsteps'],
+                                feedback: "You've offered a practical service that removes a barrier to action."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Supporter', text: "That makes sense. I do worry though - wouldn't that take away from what my children inherit?" }
+                        ],
+                        prompt: "A very common concern. How do you address it?",
+                        choices: [
+                            {
+                                label: "Family First",
+                                text: "That's completely right to think about your children first. Most people who leave gifts to charity do it after they've taken care of loved ones. Your solicitor will help you work out what's right for your family - they absolutely come first.",
+                                items: ['concerns', 'nopressure'],
+                                feedback: "You've validated their concern and made family the clear priority."
+                            },
+                            {
+                                label: "Explain How It Works",
+                                text: "I completely understand. The way it usually works is you make sure your children get what you want them to have first, and then if there's anything left over - the 'residue' - some people leave a share of that to charity. So your children still receive what's important to you.",
+                                items: ['concerns'],
+                                feedback: "You've explained the practical mechanism clearly."
+                            },
+                            {
+                                label: "Reassure & Guide",
+                                text: "Your children should absolutely come first - no question about that. That's exactly why talking to a solicitor is important, because they'll help you balance everything. There's no right or wrong way to do it - it's whatever works for your family.",
+                                items: ['concerns', 'nopressure'],
+                                feedback: "You've reassured them and pointed to professional guidance."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Supporter', text: "Okay, that helps. Can you tell me a bit more about how gifts in wills help Macmillan? I'd like to understand the impact." }
+                        ],
+                        prompt: "They want to know about impact. What do you share?",
+                        choices: [
+                            {
+                                label: "Share the Big Picture",
+                                text: "That's a great question. Gifts in wills fund over 40% of our work - things like Macmillan nurses, our support line, cancer research. They help us plan ahead and support people not yet diagnosed. Your family member benefited from services that legacy gifts helped fund.",
+                                items: ['impact', 'personal'],
+                                feedback: "You've connected the impact back to their family's experience."
+                            },
+                            {
+                                label: "Make It Tangible",
+                                text: "Legacy gifts fund the support that's there when people need it most - Macmillan nurses, the support line, benefits advice. Because we can rely on this income, we can plan services years in advance. Every gift, whatever the size, keeps these services free for everyone.",
+                                items: ['impact'],
+                                feedback: "You've made the impact tangible and real."
+                            },
+                            {
+                                label: "Focus on the Future",
+                                text: "They make an incredible difference. Legacy gifts mean we can be there for people diagnosed in the future, just like we were there for your sister. They fund research, specialist nurses, and support services. It's about helping people who haven't faced cancer yet.",
+                                items: ['impact', 'personal'],
+                                feedback: "You've linked impact to their personal motivation."
+                            },
+                            {
+                                label: "Connect Impact to Free Will Service",
+                                text: "Legacy gifts fund the care and support that's there when people need it most - like the care your sister received. Actually, if making a will is something you've been putting off, we have a Free Will Service that makes it easy. You could get your will sorted and include Macmillan if you'd like.",
+                                items: ['impact', 'personal', 'nextsteps'],
+                                feedback: "You've connected their personal experience to practical next steps."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Supporter', text: "That's really good to know. Okay, maybe I should get that information pack then, just to have a proper look." }
+                        ],
+                        prompt: "They're ready for information! How do you close this conversation?",
+                        choices: [
+                            {
+                                label: "Confirm & Support",
+                                text: "That's wonderful. I'll get that sent out to you this week. Take your time looking through it, and if you have any questions when you receive it, please just give us a call. There's absolutely no obligation - it's just to help you make the right decision for you.",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "Clear next steps and continued reassurance."
+                            },
+                            {
+                                label: "Add Context",
+                                text: "Absolutely, I'll pop that in the post today along with some stories about how legacy gifts are used. When you're ready to chat to a solicitor, everything you need will be in there. And your monthly donation is already making such a difference.",
+                                items: ['nextsteps', 'impact'],
+                                feedback: "You've added value and acknowledged their current generosity."
+                            },
+                            {
+                                label: "Grateful Wrap-Up",
+                                text: "I'll send that to you right away. Thank you so much for even considering this - it really means a lot. Whatever you decide, your support today is already making a huge difference.",
+                                items: ['nextsteps', 'personal'],
+                                feedback: "Warm gratitude with acknowledgment of their journey."
+                            }
+                        ]
+                    }
+                ]
+            },
+            event: {
+                title: "Conversation at a Fundraising Event",
+                steps: [
+                    {
+                        messages: [
+                            { type: 'narrator', text: '<strong>Context:</strong> You\'re at a Macmillan coffee morning. A volunteer has been coming for years and their spouse was supported by Macmillan during treatment.' },
+                            { type: 'supporter', name: 'Volunteer', text: "We've been coming to these coffee mornings for about ten years now. Macmillan was wonderful when my wife was going through treatment." },
+                            { type: 'you', text: "That's lovely to hear. I'm so glad we could support your wife. It's people like you who make these events possible." }
+                        ],
+                        prompt: "They're clearly committed to Macmillan. How might you introduce legacies?",
+                        choices: [
+                            {
+                                label: "Build on Commitment",
+                                text: "You've been such dedicated supporters for so long. Have you ever thought about how you'd like to support Macmillan in the future? Some of our long-term supporters like you choose to leave a gift in their will.",
+                                items: ['personal'],
+                                feedback: "You've connected their long commitment to future support naturally."
+                            },
+                            {
+                                label: "Casual Information Offer",
+                                text: "You know, we have information about all the different ways people support Macmillan long-term. There's a stand over there about gifts in wills - feel free to grab a leaflet if you're interested. No pressure at all.",
+                                items: ['nopressure'],
+                                feedback: "Very low-pressure and gives them control."
+                            },
+                            {
+                                label: "The Impact Story",
+                                text: "It's wonderful your wife had good support. Actually, over 40% of our work is funded by gifts people leave in wills. It's a really special way people choose to give back. Is that something you've ever considered?",
+                                items: ['impact', 'personal'],
+                                feedback: "You've educated about impact before asking."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Volunteer', text: "Actually, I have been thinking about my will. I'm not getting any younger! But I don't know much about how it works with charities." }
+                        ],
+                        prompt: "They're interested and asking for information. What do you say?",
+                        choices: [
+                            {
+                                label: "Make It Simple",
+                                text: "It's actually quite straightforward. When you're sorting your will with a solicitor, you just let them know you'd like to include Macmillan. We have a free guide that explains it all - I can give you one today if you'd like?",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "You've made it sound easy and offered immediate action."
+                            },
+                            {
+                                label: "Explain the Basics",
+                                text: "Lots of people ask the same thing! Basically, you tell your solicitor you want to leave a gift. You can leave a specific amount, or a percentage of what's left after family is taken care of. Would you like our information pack?",
+                                items: ['concerns', 'nextsteps'],
+                                feedback: "You've given a clear overview and emphasized family first."
+                            },
+                            {
+                                label: "Normalize & Guide",
+                                text: "Good for you for thinking about it - many people put it off forever! The main thing is you look after loved ones first, then decide if you'd like to leave something to Macmillan. Let me grab you a leaflet that explains everything.",
+                                items: ['nopressure', 'nextsteps'],
+                                feedback: "You've normalized it and made next steps clear."
+                            },
+                            {
+                                label: "Offer Free Will Service",
+                                text: "We actually offer a Free Will Service - you can make or update your will for free with participating solicitors. It's a great way to get your affairs in order, and you can choose to include Macmillan if you'd like. There's a leaflet about it here.",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "You've highlighted a valuable free service that helps supporters take action."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Volunteer', text: "Yes, I'll take one. Though I'm not a wealthy person - I hope whatever I could leave would still be useful?" }
+                        ],
+                        prompt: "The 'not wealthy enough' concern. How do you respond?",
+                        choices: [
+                            {
+                                label: "Every Gift Matters",
+                                text: "Every single gift makes a difference - honestly. We've had gifts of £500 that funded support line calls, £2,000 that paid for information booklets. There's no minimum. What matters is you're thinking of people affected by cancer.",
+                                items: ['impact', 'nopressure'],
+                                feedback: "Specific examples show small gifts have real impact."
+                            },
+                            {
+                                label: "It's About the Thought",
+                                text: "Please don't worry about the amount. The fact you're considering it means the world. Whether someone leaves £100 or £100,000, we're grateful, and it all goes towards supporting people like your wife.",
+                                items: ['personal', 'nopressure'],
+                                feedback: "Connected to their personal experience."
+                            },
+                            {
+                                label: "Collective Impact",
+                                text: "You know, it's gifts from people like you that add up to something huge. Not everyone can leave thousands. What you might think is modest could fund someone's call to our support line when they really need it.",
+                                items: ['impact'],
+                                feedback: "You've shown how individual gifts create collective impact."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Volunteer', text: "That's good to hear. What would the next steps be if I wanted to include Macmillan in my will?" }
+                        ],
+                        prompt: "They're asking about next steps. How do you guide them?",
+                        choices: [
+                            {
+                                label: "Clear Pathway",
+                                text: "The leaflet has all the information your solicitor needs - our official name, charity numbers, and suggested wording. You'd just give that to your solicitor when you're ready. If you have any questions, there's a phone number for our legacy team who can help.",
+                                items: ['nextsteps'],
+                                feedback: "You've outlined a clear, simple pathway forward."
+                            },
+                            {
+                                label: "Take Your Time",
+                                text: "There's no rush. Have a read through the leaflet at home. When you're ready to speak to a solicitor, everything you need is in there. You can also call our legacy team if you have questions - they're really helpful and friendly.",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "You've removed time pressure while providing clear guidance."
+                            },
+                            {
+                                label: "Make It Easy",
+                                text: "It's really straightforward. The pack tells you everything - what to ask your solicitor for, the exact wording they can use, and answers to common questions. Everything in one place to make it as easy as possible for you.",
+                                items: ['nextsteps'],
+                                feedback: "You've emphasized how organized and simple the process is."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Volunteer', text: "Alright, I'll have a read through this. Thanks for explaining it all so clearly." }
+                        ],
+                        prompt: "They're taking the information! How do you close?",
+                        choices: [
+                            {
+                                label: "Open Door",
+                                text: "You're very welcome. Please don't hesitate to get in touch if you have any questions - no question is too small. Enjoy the rest of the coffee morning!",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "Friendly closing that keeps the door open."
+                            },
+                            {
+                                label: "Grateful Close",
+                                text: "Thank you so much for even considering this. However you choose to support Macmillan, we really appreciate everything you do. Take your time with the information.",
+                                items: ['personal', 'nopressure'],
+                                feedback: "Acknowledges their broader contribution."
+                            },
+                            {
+                                label: "Supportive Finish",
+                                text: "My pleasure! Take your time looking through it, and if anything's unclear, the contact details are all in there. Thanks so much for all you do for Macmillan.",
+                                items: ['nextsteps'],
+                                feedback: "Clear next steps and appreciation for their support."
+                            }
+                        ]
+                    }
+                ]
+            },
+            inquiry: {
+                title: "Direct Inquiry About Gifts in Wills",
+                steps: [
+                    {
+                        messages: [
+                            { type: 'narrator', text: '<strong>Context:</strong> A supporter has called asking about leaving a gift in their will to Macmillan. They sound organized and purposeful.' },
+                            { type: 'supporter', name: 'Supporter', text: "Hi, I'm updating my will and I'd like to include Macmillan. What information do I need?" }
+                        ],
+                        prompt: "They're asking directly - a great position! How do you respond?",
+                        choices: [
+                            {
+                                label: "Grateful & Helpful",
+                                text: "Thank you so much for thinking of Macmillan - that's really wonderful. I'd be happy to help. I can send you all the information your solicitor will need, including suggested wording. Can I take some details from you?",
+                                items: ['nextsteps'],
+                                feedback: "Gratitude plus immediate practical help."
+                            },
+                            {
+                                label: "Warm Welcome",
+                                text: "How lovely to hear from you. We're so grateful you're considering supporting people affected by cancer in this way. Yes, I can definitely get you everything you need. Are you working with a solicitor already?",
+                                items: ['impact', 'nextsteps'],
+                                feedback: "You've shown appreciation and asked a clarifying question."
+                            },
+                            {
+                                label: "Clear & Appreciative",
+                                text: "That's such a generous decision, thank you. I'll make sure you have everything you need. We have a free legacy guide with the exact details your solicitor will ask for. Would it be helpful if I sent that to you?",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "Clear about what they'll receive and how it helps."
+                            },
+                            {
+                                label: "Ask About Free Will Service",
+                                text: "Thank you for thinking of Macmillan. Can I ask - are you currently working with a solicitor, or would you be interested in our Free Will Service? We partner with solicitors who can help you make or update your will for free.",
+                                items: ['nextsteps'],
+                                feedback: "You've offered practical support that could help them take action."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'you', text: "Let me get your details so I can send that information to you." },
+                            { type: 'supporter', name: 'Supporter', text: "Great. Also, can I ask - what sort of impact do legacy gifts make? I'd like to understand how my gift would be used." }
+                        ],
+                        prompt: "They want to know about impact. What do you share?",
+                        choices: [
+                            {
+                                label: "Share the Statistics",
+                                text: "That's a really good question. Legacy gifts fund over 40% of our work - things like Macmillan nurses, our support line, cancer research. They help us plan ahead and be there for people who haven't been diagnosed yet. Every gift makes a real difference.",
+                                items: ['impact'],
+                                feedback: "You've given clear statistics and made impact tangible."
+                            },
+                            {
+                                label: "Make It Real",
+                                text: "They make such a difference. Legacy gifts fund specialist nurses, our 24/7 support line, benefits advice, research - services that are free for everyone who needs them. Because we can rely on this income, we can plan years ahead and be there when people need us most.",
+                                items: ['impact'],
+                                feedback: "You've shown both breadth and why it matters."
+                            },
+                            {
+                                label: "Focus on Future",
+                                text: "What a thoughtful question. Legacy gifts mean we can support people affected by cancer in the future - people not yet diagnosed. They fund the services, research, and support that will be there when someone needs it, keeping everything free at the point of need.",
+                                items: ['impact'],
+                                feedback: "You've focused on the forward-looking nature of legacies."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Supporter', text: "That's helpful, thank you. I don't have children, so I was thinking of leaving something significant. What options are there for structuring a gift?" }
+                        ],
+                        prompt: "They're asking about how to structure it. What do you explain?",
+                        choices: [
+                            {
+                                label: "Explain the Options",
+                                text: "There are a few main options. You could leave a specific amount - like £5,000 or £10,000. Or you could leave a percentage of your estate, or all of the 'residue' - what's left after any other gifts. Our guide explains these options, and your solicitor will help you decide what's right for you.",
+                                items: ['nextsteps'],
+                                feedback: "Educational about types without suggesting amounts."
+                            },
+                            {
+                                label: "Focus on Flexibility",
+                                text: "That's very generous of you to consider. People structure gifts in different ways - some leave a specific sum, others a percentage of their estate. There's also the option of leaving the residue - everything that remains. The guide explains each option clearly, and your solicitor can advise on what works best.",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "You've shown flexibility without giving financial advice."
+                            },
+                            {
+                                label: "Guide Without Advising",
+                                text: "How generous. Rather than me suggesting specifics, the information pack explains the different types of gifts and what each one means. Your solicitor will help you work out the right structure for your personal situation. We're grateful for whatever you're comfortable with.",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "Excellent boundary-setting! You've deferred to the professional."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Supporter', text: "That makes sense. What details will my solicitor need from you?" }
+                        ],
+                        prompt: "Practical question about details. What do you tell them?",
+                        choices: [
+                            {
+                                label: "Be Complete",
+                                text: "Good question. They'll need our full charity name - Macmillan Cancer Support - our charity registration numbers, and our registered address. All of that is in the information pack, plus suggested wording they can use. It makes it really straightforward for them.",
+                                items: ['nextsteps'],
+                                feedback: "Clear answer and reassurance it's all provided."
+                            },
+                            {
+                                label: "Make It Easy",
+                                text: "Your solicitor will ask for our official details - charity name, registration numbers, and address. The pack has all of this on one page designed for solicitors, plus sample clauses they can adapt. Everything they need in one place.",
+                                items: ['nextsteps'],
+                                feedback: "You've emphasized how organized the materials are."
+                            },
+                            {
+                                label: "Reassure",
+                                text: "Don't worry - we've made this really easy. The pack has a page specifically for solicitors with all our legal details and suggested wording for different types of gifts. Many solicitors have done this before, so they'll know exactly what to do.",
+                                items: ['nextsteps'],
+                                feedback: "Made the process sound familiar and simple."
+                            }
+                        ]
+                    },
+                    {
+                        messages: [
+                            { type: 'supporter', name: 'Supporter', text: "Perfect. I think that's everything I need. You've been really helpful." }
+                        ],
+                        prompt: "They're satisfied. How do you close this call?",
+                        choices: [
+                            {
+                                label: "Supportive Close",
+                                text: "I'm so glad I could help. I'll get that information pack sent to you today. If anything comes up when you're talking to your solicitor, please don't hesitate to call us back. Thank you so much for thinking of Macmillan.",
+                                items: ['nextsteps', 'nopressure'],
+                                feedback: "Action, support, and gratitude all covered."
+                            },
+                            {
+                                label: "Professional & Warm",
+                                text: "You're very welcome. You'll have everything within a few days. There's also a direct number for our legacy team in the pack if you need anything else. We're really grateful for your support. Take care.",
+                                items: ['nextsteps'],
+                                feedback: "Professional but warm, with clear timeline."
+                            },
+                            {
+                                label: "Emphasize Impact",
+                                text: "Thank you - and thank you so much for choosing to support people affected by cancer in this way. The pack will be with you soon, and we're here if you need anything. Your gift will make a real difference.",
+                                items: ['nextsteps', 'impact'],
+                                feedback: "You've ended by reminding them of the meaning of their decision."
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function selectScenario(scenarioKey) {
+            // Hide intro, show conversation
+            document.getElementById('conversationIntro').classList.add('hidden');
+            document.getElementById('conversationScreen').classList.add('active');
+
+            currentScenario = scenarios[scenarioKey];
+            currentStep = 0;
+            completedItems.clear();
+
+            // Reset checklist
+            document.querySelectorAll('.checklist-item').forEach(item => {
+                item.classList.remove('completed');
+                item.querySelector('.checklist-checkbox').textContent = '☐';
+            });
+            document.getElementById('progressCircle').textContent = '0/5';
+            document.getElementById('progressCircle').classList.remove('complete');
+            document.getElementById('chatArea').innerHTML = '';
+
+            showStep();
+        }
+
+        function showStep() {
+            const step = currentScenario.steps[currentStep];
+            const chatArea = document.getElementById('chatArea');
+
+            // Add messages
+            step.messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    addMessage(msg);
+                }, index * 400);
+            });
+
+            // Show choices after messages
+            setTimeout(() => {
+                if (currentStep < currentScenario.steps.length) {
+                    showChoices(step);
+                }
+            }, step.messages.length * 400 + 300);
+        }
+
+        function addMessage(msg) {
+            const chatArea = document.getElementById('chatArea');
+
+            if (msg.type === 'narrator') {
+                const narDiv = document.createElement('div');
+                narDiv.className = 'narrator';
+                narDiv.innerHTML = msg.text;
+                chatArea.appendChild(narDiv);
+            } else {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `message ${msg.type}`;
+                msgDiv.innerHTML = `
+                    <div class="message-label">${msg.name || (msg.type === 'supporter' ? 'Supporter' : 'You')}</div>
+                    <div class="message-bubble">${msg.text}</div>
+                `;
+                chatArea.appendChild(msgDiv);
+            }
+
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        function showChoices(step) {
+            const chatArea = document.getElementById('chatArea');
+
+            if (step.prompt) {
+                const promptDiv = document.createElement('div');
+                promptDiv.className = 'choices-prompt';
+                promptDiv.innerHTML = `<strong>Your turn:</strong> ${step.prompt}`;
+                chatArea.appendChild(promptDiv);
+            }
+
+            const noWrongDiv = document.createElement('div');
+            noWrongDiv.className = 'no-wrong-answers';
+            noWrongDiv.textContent = '💡 Remember: There are no wrong answers - pick what feels right to you';
+            chatArea.appendChild(noWrongDiv);
+
+            const choicesContainer = document.createElement('div');
+            choicesContainer.id = 'currentChoices';
+
+            step.choices.forEach((choice, index) => {
+                const choiceBtn = document.createElement('button');
+                choiceBtn.className = 'choice-option';
+                choiceBtn.innerHTML = `<strong>${choice.label}</strong>"${choice.text}"`;
+                choiceBtn.onclick = () => selectChoice(choice, choicesContainer);
+                choicesContainer.appendChild(choiceBtn);
+            });
+
+            chatArea.appendChild(choicesContainer);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        function selectChoice(choice, choicesContainer) {
+            const chatArea = document.getElementById('chatArea');
+
+            // Remove choices
+            choicesContainer.remove();
+
+            // Add chosen message
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message you';
+            msgDiv.innerHTML = `
+                <div class="message-label">You</div>
+                <div class="message-bubble">${choice.text}</div>
+            `;
+            chatArea.appendChild(msgDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+
+            // Update checklist
+            if (choice.items) {
+                choice.items.forEach(item => {
+                    if (!completedItems.has(item)) {
+                        completedItems.add(item);
+                        markItemComplete(item);
+                    }
+                });
+            }
+
+            // Show feedback toast
+            showFeedbackToast(choice.feedback);
+
+            // Move to next step
+            setTimeout(() => {
+                currentStep++;
+                if (currentStep < currentScenario.steps.length) {
+                    showStep();
+                } else {
+                    showCompletion();
+                }
+            }, 2000);
+        }
+
+        function showFeedbackToast(feedback) {
+            const toast = document.getElementById('feedbackToast');
+            document.getElementById('feedbackText').textContent = feedback;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function markItemComplete(itemKey) {
+            const item = document.querySelector(`[data-item="${itemKey}"]`);
+            if (item) {
+                item.classList.add('completed');
+                item.querySelector('.checklist-checkbox').textContent = '✓';
+            }
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const total = 5;
+            const completed = completedItems.size;
+            const circle = document.getElementById('progressCircle');
+            circle.textContent = `${completed}/${total}`;
+
+            if (completed === total) {
+                circle.classList.add('complete');
+            }
+        }
+
+        function showCompletion() {
+            document.getElementById('conversationScreen').classList.remove('active');
+            const completionScreen = document.getElementById('completionScreen');
+            completionScreen.classList.add('active');
+
+            const allComplete = completedItems.size === 5;
+
+            completionScreen.innerHTML = `
+                <div class="trophy">🏆</div>
+                <h2>Excellent Work!</h2>
+                <p>You've successfully navigated a legacy conversation from beginning to end. You covered <strong>${completedItems.size} out of 5</strong> key elements.</p>
+
+                <div class="key-learnings">
+                    <h3>What Made This Conversation Work</h3>
+
+                    ${completedItems.has('personal') ? `
+                    <div class="learning-point">
+                        <h4>✓ You Made It Personal</h4>
+                        <p>You connected the conversation to their story and relationship with Macmillan. Legacy conversations aren't transactional - they're about someone's values, experiences, and what matters to them. By acknowledging their personal connection, you made this meaningful rather than mechanical.</p>
+                    </div>
+                    ` : ''}
+
+                    ${completedItems.has('impact') ? `
+                    <div class="learning-point">
+                        <h4>✓ You Showed the Impact</h4>
+                        <p>You helped them understand how legacy gifts change lives. When people know their gift will fund Macmillan nurses, support services, or research, it becomes real and tangible. You gave them a reason to care beyond just "leaving money to charity."</p>
+                    </div>
+                    ` : ''}
+
+                    ${completedItems.has('nopressure') ? `
+                    <div class="learning-point">
+                        <h4>✓ You Removed Pressure</h4>
+                        <p>You used language like "no obligation," "take your time," and "entirely your choice" - and you meant it. Supporters can sense pressure, and it makes them uncomfortable. By genuinely giving them space and control, you built trust rather than resistance.</p>
+                    </div>
+                    ` : ''}
+
+                    ${completedItems.has('concerns') ? `
+                    <div class="learning-point">
+                        <h4>✓ You Addressed Their Concerns</h4>
+                        <p>You listened to their worries (especially about family) and responded with empathy and clarity. You didn't brush past concerns or minimize them. By validating their feelings and providing clear information, you helped them feel confident and informed.</p>
+                    </div>
+                    ` : ''}
+
+                    ${completedItems.has('nextsteps') ? `
+                    <div class="learning-point">
+                        <h4>✓ You Provided Clear Next Steps</h4>
+                        <p>You told them exactly what happens next - no guessing, no confusion. Whether it was "I'll send you a pack" or "here's what your solicitor needs," you made the path forward simple and achievable. Clear next steps turn interest into action.</p>
+                    </div>
+                    ` : ''}
+
+                    ${!allComplete ? `
+                    <div class="learning-point" style="border-left-color: #ffa500; background: #fff9e6;">
+                        <h4>Opportunities for Next Time</h4>
+                        <p>You did great, but there were a few elements you could explore more:
+                        ${!completedItems.has('personal') ? '<br>• Try connecting the conversation more directly to their personal story' : ''}
+                        ${!completedItems.has('impact') ? '<br>• Share how legacy gifts make a tangible difference' : ''}
+                        ${!completedItems.has('nopressure') ? '<br>• Use more "no pressure" language to build trust' : ''}
+                        ${!completedItems.has('concerns') ? '<br>• Address concerns (especially about family) more directly' : ''}
+                        ${!completedItems.has('nextsteps') ? '<br>• Be clearer about what happens next' : ''}
+                        </p>
+                    </div>
+                    ` : ''}
+                </div>
+
+                <div class="final-message">
+                    <strong>The most important thing to remember:</strong>
+                    Legacy conversations aren't about following a script - they're about being genuine, listening well, and helping someone make a decision that feels right for them. You practiced that today. Every conversation will be different, and that's exactly how it should be. Trust yourself, trust the principles, and remember that supporters appreciate honesty and warmth above perfection.
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn" onclick="showConversationIntro()">Try Another Scenario</button>
+                    <button class="btn btn-secondary" onclick="showHub()">Back to Training Hub</button>
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
